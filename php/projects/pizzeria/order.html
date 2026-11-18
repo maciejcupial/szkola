@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- Order form (step 3): sends the fields to order.php -->
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zamów pizzę</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- TU ZMIEŃ: nazwa Twojej pizzerii, taka sama jak w order.php -->
+  <h1>Pizzeria Pod Kogutem</h1>
+  <p class="meta">Zamów pizzę</p>
+
+  <form class="card" action="order.php" method="post">
+    <label for="name">Imię</label>
+    <input type="text" id="name" name="customerName" required>
+
+    <label for="pizza">Pizza</label>
+    <select id="pizza" name="pizza">
+      <option>Margherita</option>
+      <option>Capricciosa</option>
+      <option>Hawajska</option>
+    </select>
+
+    <!-- TU ZMIEŃ (krok 3): pole „Rozmiar” (select, name="size") z wartościami small, medium, large
+         i pole „Liczba sztuk” (input type="number", name="quantity", min="1", value="1") -->
+
+    <button type="submit" class="button">Zamawiam</button>
+  </form>
+</body>
+</html>

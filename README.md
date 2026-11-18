@@ -96,7 +96,8 @@ lekcjami, ostatnie jest „dla chętnych”. Nagłówek każdego zadania mówi, 
 | [`php/13-laravel-comparison`](php/13-laravel-comparison) | 27 | 29 | ta sama lista produktów w Laravelu: trasa, kontroler, model, widok Blade |
 
 Projekty w [`php/projects`](php/projects): `start` (pierwszy skrypt w XAMPP), `form` (formularz z kontrolą
-pustych pól), `mysql-crud` (lista, dodawanie, edycja i usuwanie w MySQL przez PDO).
+pustych pól), `pizzeria` (mini projekt na lekcje 16–18 w 4Ti: klasa z konstruktorem i `private`,
+formularz zamówienia i CSS), `mysql-crud` (lista, dodawanie, edycja i usuwanie w MySQL przez PDO).
 
 Temat z bazą danych używa `mysqli`, bo tak wygląda kod na egzaminie INF.03. Dane od użytkownika zawsze
 trafiają do zapytania przez `mysqli_prepare`, nigdy przez sklejanie tekstu.
