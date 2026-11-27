@@ -83,7 +83,7 @@ folder; keep both in step when a folder moves.
 
 The PHP and Python templates are also run on a Windows 11 test machine with XAMPP, the same stack the students
 use. The harness for that is private and lives outside this repo
-(`~/Projects/priv/szkola-szablony-tests/windows/` on the maintainer's machine); run it before publishing
+(`scripts/templates-windows-test/` in the maintainer's private app repo); run it before publishing
 changes to `php/` or `python/projects/start`. The numbered `python/` and `php/` topics are not in that harness
 yet: they were checked on macOS only (syntax, a run of every file with sample input, line length); add them to
 the harness when the VM is next up.
