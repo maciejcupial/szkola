@@ -8,6 +8,7 @@ $db = mysqli_connect("localhost", "root", "", "shop");
 if (!$db) {
     die("Błąd połączenia z bazą danych.");
 }
+mysqli_set_charset($db, "utf8mb4");
 
 // Slide 3: UPDATE changes one row.
 mysqli_query($db, "UPDATE products SET price = '4.20' WHERE id = 2");

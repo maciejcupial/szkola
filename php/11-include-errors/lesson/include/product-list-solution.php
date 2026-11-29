@@ -8,6 +8,7 @@ $db = mysqli_connect("localhost", "root", "", "shop");
 if (!$db) {
     die("Błąd połączenia z bazą danych.");
 }
+mysqli_set_charset($db, "utf8mb4");
 
 $result = mysqli_query($db, "SELECT * FROM products");
 $products = [];

@@ -9,6 +9,7 @@ $conn = mysqli_connect("localhost", "root", "");
 if (!$conn) {
     die("Brak połączenia: " . htmlspecialchars(mysqli_connect_error()));
 }
+mysqli_set_charset($conn, "utf8mb4");
 
 $errorNumber = 0;
 $errorText = "";

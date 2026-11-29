@@ -16,5 +16,7 @@ try {
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     ]);
 } catch (PDOException $e) {
-    exit("Nie udało się połączyć z bazą: " . htmlspecialchars($e->getMessage()));
+    // The database's own message shows the host and user, so only on your own computer:
+    // exit("Nie udało się połączyć z bazą: " . htmlspecialchars($e->getMessage()));
+    exit("Nie udało się połączyć z bazą danych.");
 }

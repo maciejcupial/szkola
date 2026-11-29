@@ -12,9 +12,11 @@ $db = mysqli_connect("localhost", "root", "", "shop");
 if (!$db) {
     die("Błąd połączenia z bazą danych.");
 }
+mysqli_set_charset($db, "utf8mb4");
 
 $name = $_POST["productName"];
 $price = $_POST["productPrice"];
+// Risky: Kubek 'XL' breaks the query. Safe version with the same error handling: add-product-prepared.php.
 $query = "INSERT INTO products (name, price) VALUES ('$name', '$price')";
 // Błąd zapytania: Unknown column 'nam' in 'field list'
 // $query = "INSERT INTO products (nam, price) VALUES ('$name', '$price')";

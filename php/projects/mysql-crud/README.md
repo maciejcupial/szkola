@@ -38,6 +38,9 @@ Komentarze w kodzie są po angielsku i tylko tam, gdzie coś może być niejasne
 
 ## Częste błędy
 
+- „Nie udało się połączyć z bazą danych.” : strona nie podaje szczegółów, bo na hostingu zobaczyłby je
+  każdy. Na swoim komputerze odkomentuj w `config.php` linię z `getMessage()`, a zobaczysz jeden
+  z dwóch komunikatów poniżej.
 - `SQLSTATE[HY000] [1049] Unknown database` : nie ma bazy, czyli `database.sql` nie zostało wykonane
   albo w `config.php` jest inna nazwa niż w SQL. Wykonaj plik `database.sql` w phpMyAdmin.
 - `SQLSTATE[HY000] [1045] Access denied for user 'root'@'localhost'` : użytkownik lub hasło się nie

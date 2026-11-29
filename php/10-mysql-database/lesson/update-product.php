@@ -7,6 +7,7 @@ header("Content-Type: text/html; charset=UTF-8");
 if (!isset($_GET["id"], $_GET["price"])) {
     die("Dopisz do adresu na przykład ?id=2&price=4.20");
 }
+// The exam writes on GET for brevity; a real page uses a POST form, as in php/projects/mysql-crud.
 
 mysqli_report(MYSQLI_REPORT_OFF);
 $db = mysqli_connect(
@@ -14,6 +15,7 @@ $db = mysqli_connect(
 if (!$db) {
     die("Błąd połączenia.");
 }
+mysqli_set_charset($db, "utf8mb4");
 
 $id = $_GET["id"];
 $price = $_GET["price"];
@@ -26,5 +28,6 @@ mysqli_query($db, $query);
 $changed = mysqli_affected_rows($db);   // 1
 mysqli_close($db);
 // Risky: ?id=0 OR 1=1&price=0.01 changes every row (Zmienionych: 3).
+// Safe version: update-product-prepared.php.
 ?>
 <p>Zmienionych: <?= $changed ?></p>

@@ -100,11 +100,11 @@ foreach ($requiredFields as $fieldName => $label) {
   <main class="card">
     <h1 class="ok">Dziękujemy!</h1>
     <p class="meta">Oto dane, które przyszły z formularza:</p>
-    <?php // nl2br() goes after htmlspecialchars(), or its <br> gets escaped ?>
+    <?php // nl2br() goes after htmlspecialchars(), or its <br> gets escaped; name[] fields send arrays ?>
     <dl>
       <?php foreach ($_POST as $fieldName => $value): ?>
         <dt><?= htmlspecialchars($requiredFields[$fieldName] ?? $fieldName) ?></dt>
-        <dd><?= nl2br(htmlspecialchars($value)) ?></dd>
+        <dd><?= nl2br(htmlspecialchars(is_array($value) ? implode(", ", $value) : $value)) ?></dd>
       <?php endforeach; ?>
     </dl>
     <p><a href="form.html">Wyślij kolejne zgłoszenie</a></p>

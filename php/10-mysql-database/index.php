@@ -28,7 +28,7 @@ if (!empty($_POST)) {
     } elseif (empty($name) || empty($price)) {
         $message = "Wpisz nazwę i cenę produktu.";
     } else {
-        // s = string, d = decimal number.
+        // s = string, d = double (a number with a fraction).
         $stmt = mysqli_prepare($db, "INSERT INTO products (name, price) VALUES (?, ?)");
         mysqli_stmt_bind_param($stmt, "sd", $name, $price);
         if (!mysqli_stmt_execute($stmt)) {

@@ -12,6 +12,7 @@ $db = mysqli_connect("localhost", "root", "", "shop");
 if (!$db) {
     die("Błąd połączenia z bazą danych.");
 }
+mysqli_set_charset($db, "utf8mb4");
 
 $name = $_POST["productName"];
 $price = $_POST["productPrice"];
@@ -20,7 +21,7 @@ $stmt = mysqli_prepare($db, "INSERT INTO products (name, price) VALUES (?, ?)");
 if (!$stmt) {
     die("Błąd zapytania: " . htmlspecialchars(mysqli_error($db)));
 }
-// s = string, d = decimal. A non-number price like „abc” silently becomes 0.
+// s = string, d = double (a number with a fraction). A non-number price like „abc” silently becomes 0.
 mysqli_stmt_bind_param($stmt, "sd", $name, $price);
 
 $result = mysqli_stmt_execute($stmt);

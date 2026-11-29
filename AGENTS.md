@@ -84,6 +84,6 @@ folder; keep both in step when a folder moves.
 The PHP and Python templates are also run on a Windows 11 test machine with XAMPP, the same stack the students
 use. The harness for that is private and lives outside this repo
 (`scripts/templates-windows-test/` in the maintainer's private app repo); run it before publishing
-changes to `php/` or `python/projects/start`. The numbered `python/` and `php/` topics are not in that harness
-yet: they were checked on macOS only (syntax, a run of every file with sample input, line length); add them to
-the harness when the VM is next up.
+changes to `php/`, `python/` or `js/09-fetch-json`. It covers the PHP projects, every PHP page under `php/`
+and `js/` outside `projects/`, `templates/` and `php/13-laravel-comparison`, and every Python file with
+piped input. The same harness has a Mac run with a local MariaDB for the PHP part.

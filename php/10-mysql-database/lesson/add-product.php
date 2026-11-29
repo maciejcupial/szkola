@@ -13,6 +13,7 @@ $db = mysqli_connect("localhost", "root", "", "shop");
 if (!$db) {
     die("Błąd połączenia z bazą danych.");
 }
+mysqli_set_charset($db, "utf8mb4");
 
 $name = $_POST["productName"];
 $price = $_POST["productPrice"];
@@ -25,6 +26,7 @@ $newId = mysqli_insert_id($db);   // 4
 mysqli_close($db);
 
 // Risky: price  1.80'), ('Włamanie', '0  adds two rows; Kubek 'XL' breaks the query.
+// Safe version: add-product-prepared.php.
 ?>
 <h2>Lekcja 20, slajd 3: od $_POST do zapytania INSERT</h2>
 <p><?= htmlspecialchars($query) ?></p>

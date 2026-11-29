@@ -10,6 +10,7 @@ header("Content-Type: text/html; charset=UTF-8");
 
 require __DIR__ . "/../db.php";
 
+// The exam writes on GET for brevity; a real page uses a POST form, as in php/projects/mysql-crud.
 $id = $_GET["id"] ?? "";
 $price = $_GET["price"] ?? "";
 

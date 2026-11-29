@@ -6,3 +6,5 @@ $db = mysqli_connect("localhost", "root", "", "shop");
 if (!$db) {
     die("Błąd połączenia z bazą danych.");
 }
+// Without it Polish letters can turn into question marks.
+mysqli_set_charset($db, "utf8mb4");

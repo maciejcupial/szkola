@@ -36,5 +36,9 @@ Komentarze w kodzie są po angielsku i tylko tam, gdzie coś może być niejasne
   tekst niż klucz użyty w `receive.php`. Oba muszą być identyczne, z tymi samymi wielkimi literami.
 - **Polskie znaki wyglądają jak krzaczki.** Brakuje `<meta charset="UTF-8">` w nagłówku strony
   albo plik został zapisany w innym kodowaniu niż UTF-8. Ustaw UTF-8 w edytorze i zapisz ponownie.
+- **`TypeError: htmlspecialchars(): Argument #1 must be of type string, array given`.**
+  Pola z nazwą zakończoną `[]` (na przykład `interests[]` przy checkboxach) wysyłają tablicę, nie
+  tekst. `receive.php` łączy ją przecinkami przez `implode()`.
+  Jeśli sprawdzasz takie pole sam, użyj `is_array()`.
 - **Formularz wysyła, ale strona `receive.php` się nie otwiera.** W `action` jest zła nazwa pliku.
   Musi to być dokładnie ta nazwa, którą widzisz w folderze.
